@@ -155,6 +155,83 @@
   Saturday: [] // Rest day
 };
 
+function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").textContent = "Time's up!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdown").innerHTML =
+        `${days} DAYS ${hours} HOURS<br>${mins}m ${secs}s`;
+    }
+
+   function updateQuote() {
+  const quote = quotes[Math.floor(Math.random() * quotes.length)];
+  document.getElementById("quote").textContent = `"${quote}"`;
+}
+
+
+function updateTask() {
+  const now = new Date();
+  const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const today = dayNames[now.getDay()];
+  const hour = now.getHours();
+
+ 
+  if (today === "Saturday" && (hour >= 21 || hour < 3)) {
+    document.getElementById("task").textContent = "Go To the Bed.";
+    return;
+  }
+
+ 
+  if ((hour >= 21 || hour < 3)) {
+    document.getElementById("task").textContent = "Go To the Bed.";
+    return;
+  }
+
+  const tasks = schedule[today];
+  if (tasks.length === 0) {
+    document.getElementById("task").textContent = "You need to work hard more on today";
+    return;
+  }
+
+  let taskIndex;
+
+  if (hour < 6) {
+    taskIndex = 0;
+  } else if (hour < 12) {
+    taskIndex = -1;
+  } else if (hour < 16) {
+    taskIndex = 1;
+  } else if (hour < 17) {
+    taskIndex = 2;
+  } else if (hour < 19) {
+    taskIndex = 3;
+  } else {
+    taskIndex = 4;
+  }
+
+  const task = tasks[taskIndex] || "college Time: Absorbing Knowledge (Hopefully) ";
+  document.getElementById("task").textContent = `You should be doing ${task}`;
+}
+
+
+    updateCountdown();
+    updateQuote();
+    updateTask();
+
+    setInterval(updateCountdown, 1000);
+    setInterval(updateQuote,60 * 10000);
+    setInterval(updateTask, 60 * 1000);
+
 
     
   </script>
