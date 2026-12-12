@@ -61,6 +61,179 @@
   </style>
 </head>
 <body>
-  
+
+  <img src="sandip.jpeg" alt="Me" id="profile-pic" />
+
+  <div id="overlay">
+    <div id="countdown"></div>
+    <div id="quote"></div>
+  </div>
+
+  <div id="task-box">
+    <div id="task"></div>
+  </div>
+
+  <script>
+    const targetDate = new Date("2028-01-01T00:00:00");
+
+    const quotes = [
+      "Pain is temporary, greatness is forever.",
+      "The hustle never stops. Neither should you.",
+      "You either get bitter or you get better. Choose better.",
+      "Champions train, losers complain.",
+      "Do not wait for opportunity. Create it.",
+      "Get up, boy, it\'s your time",
+      "The why must be clear. And you already know why.",
+      "The world doesnot give a damn about your plans — it only respects what you make that shit happen.",
+      "Have a HOPE but never DEPEND",
+      "Donot stop when you are tired. Stop when you are done.",
+      "Whether you think you can, or you think you canot — you are right.",
+      "\"You miss 100% of the shots you donot take.\" — Wayne Gretzky",
+      "Don't let some idiots ruin your Day.",
+      "Now, It's you vs that one",
+      "Don't compare yourself with other. If you do so, you are insulting yourself- Bill Gates",
+      "GOD: It\'s not over yet, boy. Quitting isnot on the table - get up right Now.",
+      "Believe You Can and You are half way there.",
+      "Fear kills more dreams than failure ever will.",
+      "If you are going through hell, keep going.",
+      "Winners are not afraid of losing. But losers are.",
+      "Dream big. Work hard. Stay focused.",
+      "Stop wishing. Start doing.",
+      "Success is born from the ashes of failure.",
+      "Think like you are the best, then do as the best people would do."
+    ];
+
+ const schedule = {
+  Sunday: [
+    "Full Stack (Study)",
+    "Project Work / Assignment",
+    "Java Practice",
+    "Design & Editing / Research",
+    "Personal Time (Writing Good Words)"
+  ],
+
+  Monday: [
+    "Full Stack (Study)",
+    "Project Work / Assignment",
+    "Java Practice",
+    "CyberSecurity",
+    "Personal Time (Writing Good Words)"
+  ],
+
+  Tuesday: [
+    "Full Stack (Study)",
+    "Project Work / Assignment",
+    "Java Practice",
+    "CyberSecurity",
+    "Personal Time (Writing Good Words)"
+  ],
+
+  Wednesday: [
+    "Full Stack (Study)",
+    "Project Work / Assignment",
+    "Java Practice",
+    "CyberSecurity",
+    "Personal Time (Writing Good Words)"
+  ],
+
+  Thursday: [
+    "Full Stack (Study)",
+    "Project Work / Assignment",
+    "Java Practice",
+    "CyberSecurity",
+    "Personal Time (Writing Good Words)"
+  ],
+
+  Friday: [
+    "Full Stack (Study)",
+    "Project Work / Assignment",
+    "Java Practice",
+    "CyberSecurity",
+    "Personal Time (Writing Good Words)"
+  ],
+
+  Saturday: [] // Rest day
+};
+
+function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").textContent = "Time's up!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdown").innerHTML =
+        `${days} DAYS ${hours} HOURS<br>${mins}m ${secs}s`;
+    }
+
+   function updateQuote() {
+  const quote = quotes[Math.floor(Math.random() * quotes.length)];
+  document.getElementById("quote").textContent = `"${quote}"`;
+}
+
+
+function updateTask() {
+  const now = new Date();
+  const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const today = dayNames[now.getDay()];
+  const hour = now.getHours();
+
+ 
+  if (today === "Saturday" && (hour >= 21 || hour < 3)) {
+    document.getElementById("task").textContent = "Go To the Bed.";
+    return;
+  }
+
+ 
+  if ((hour >= 21 || hour < 3)) {
+    document.getElementById("task").textContent = "Go To the Bed.";
+    return;
+  }
+
+  const tasks = schedule[today];
+  if (tasks.length === 0) {
+    document.getElementById("task").textContent = "You need to work hard more on today";
+    return;
+  }
+
+  let taskIndex;
+
+  if (hour < 6) {
+    taskIndex = 0;
+  } else if (hour < 12) {
+    taskIndex = -1;
+  } else if (hour < 16) {
+    taskIndex = 1;
+  } else if (hour < 17) {
+    taskIndex = 2;
+  } else if (hour < 19) {
+    taskIndex = 3;
+  } else {
+    taskIndex = 4;
+  }
+
+  const task = tasks[taskIndex] || "college Time: Absorbing Knowledge (Hopefully) ";
+  document.getElementById("task").textContent = `You should be doing ${task}`;
+}
+
+
+    updateCountdown();
+    updateQuote();
+    updateTask();
+
+    setInterval(updateCountdown, 1000);
+    setInterval(updateQuote,60 * 10000);
+    setInterval(updateTask, 60 * 1000);
+
+
+    
+  </script>
 </body>
 </html>
